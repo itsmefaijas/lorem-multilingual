@@ -1,0 +1,1 @@
+{ "name": "lorem-multilingual", "version": "1.0.0", "private": true, "description": "Placeholder text generator in Latin, English, Arabic and Malayalam", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

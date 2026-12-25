@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multilingual Lorem Ipsum — placeholder text in English, Arabic and Malayalam</title>
+<meta name="description" content="Generate placeholder text for designs and websites in Latin lorem ipsum, English-like words, Arabic (right to left) and Malayalam. Paragraphs, sentences or words, as text, HTML, list, Markdown or JSON.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Multilingual Lorem Ipsum</h1><p>Placeholder text · نص تجريبي · മാതൃകാ വാചകം</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Language<select id="lang"></select></label>
+    <label class="field">How much<input id="count" type="number" min="1" max="500" value="3"></label>
+    <label class="field">Of<select id="unit"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select></label>
+    <label class="field">Output<select id="fmt"><option value="text">Plain text</option><option value="html">HTML paragraphs</option><option value="list">HTML list</option><option value="markdown">Markdown</option><option value="json">JSON array</option></select></label>
+    <label class="field"><span><input id="classic" type="checkbox" checked> Start with "Lorem ipsum dolor sit amet"</span></label>
+  </div>
+  <div class="row"><button class="primary" id="gen" type="button">New text</button><button id="copy" type="button">Copy</button><span class="note" id="info"></span></div>
+</section>
+<section class="card"><h2>Preview</h2><div id="preview"></div></section>
+<section class="card"><h2>Code</h2><textarea id="code" readonly spellcheck="false"></textarea></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/lorem-multilingual">Source on GitHub</a> · MIT</footer>
+<script src="lorem.js"></script><script src="app.js"></script>
+</body></html>

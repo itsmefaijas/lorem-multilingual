@@ -1,0 +1,44 @@
+/* Placeholder text in Latin, English, Arabic and Malayalam. Browser: window.Lorem. Node: require('./lorem.js'). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Lorem = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var POOLS = {
+    latin: 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' '),
+    en: 'the a and to of in for with on our your this that we you new great simple fresh fast clear bright small local team service product customer order design page idea plan work day week time city road shop store garage car home family friend people place window light morning evening market price offer quality care support message story photo video project goal step result smile welcome easy ready open trusted modern friendly careful helpful'.split(' '),
+    ar: 'في من على إلى عن مع هذا هذه كل بين بعد قبل يوم وقت عمل خدمة فريق عميل منتج مشروع فكرة خطة سيارة ورشة متجر سوق مدينة طريق بيت عائلة صديق ناس مكان نافذة نور صباح مساء سعر عرض جودة دعم رسالة قصة صورة هدف خطوة نتيجة جديد جميل سريع سهل واضح صغير كبير محلي حديث ودود جاهز مفتوح'.split(' '),
+    ml: 'ഒരു ഈ ആ നമ്മുടെ നിങ്ങളുടെ പുതിയ നല്ല ചെറിയ വലിയ ദിവസം സമയം ജോലി സേവനം ടീം ഉപഭോക്താവ് ഉൽപ്പന്നം പദ്ധതി ആശയം വണ്ടി കട നഗരം വഴി വീട് കുടുംബം സുഹൃത്ത് ആളുകൾ സ്ഥലം ജനൽ വെളിച്ചം രാവിലെ വൈകുന്നേരം വില ഓഫർ ഗുണം സഹായം സന്ദേശം കഥ ചിത്രം ലക്ഷ്യം ഫലം എളുപ്പം വേഗം വ്യക്തം സന്തോഷം സ്വാഗതം കൂടെ വേണ്ടി ഉണ്ട് ആണ് ചെയ്യുന്നു'.split(' ')
+  };
+  var META = { latin: { dir: 'ltr', comma: ',', end: '.', name: 'Lorem ipsum (Latin)' }, en: { dir: 'ltr', comma: ',', end: '.', name: 'English-like' }, ar: { dir: 'rtl', comma: '،', end: '.', name: 'Arabic' }, ml: { dir: 'ltr', comma: ',', end: '.', name: 'Malayalam' } };
+  function rng(seed) { var s = (seed >>> 0) || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function int(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function words(lang, n, r) { var p = POOLS[lang] || POOLS.latin, out = [], prev = ''; while (out.length < n) { var w = p[Math.floor(r() * p.length)]; if (w !== prev) { out.push(w); prev = w; } } return out; }
+  function sentence(lang, r, min, max) {
+    var m = META[lang] || META.latin, w = words(lang, int(r, min || 6, max || 14), r);
+    if (w.length > 7) w[int(r, 2, w.length - 4)] += m.comma;
+    var s = w.join(' '); if (m.dir === 'ltr' && lang !== 'ml') s = cap(s);
+    return s + m.end;
+  }
+  /** o: {lang, unit: 'paragraphs'|'sentences'|'words', count, seed, classic (start with Lorem ipsum…)} → array of paragraphs */
+  function generate(o) {
+    o = o || {}; var lang = o.lang || 'latin', r = rng(o.seed || 1), n = Math.max(1, Math.min(500, o.count || 3)), out;
+    if (o.unit === 'words') { var w = words(lang, n, r); if (lang === 'latin' && o.classic) w.splice(0, Math.min(5, n), 'lorem', 'ipsum', 'dolor', 'sit', 'amet'); w = w.slice(0, n); out = [(lang === 'latin' || lang === 'en' ? cap(w.join(' ')) : w.join(' ')) + (META[lang] || META.latin).end]; }
+    else if (o.unit === 'sentences') { var s = []; for (var i = 0; i < n; i++) s.push(sentence(lang, r)); out = [s.join(' ')]; }
+    else { out = []; for (var p = 0; p < n; p++) { var ss = []; for (var k = int(r, 3, 6); k > 0; k--) ss.push(sentence(lang, r)); out.push(ss.join(' ')); } }
+    if (lang === 'latin' && o.classic && o.unit !== 'words') out[0] = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' + out[0];
+    return out;
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /** format: text | html | list | markdown | json */
+  function format(paras, fmt, lang) {
+    var dir = (META[lang] || META.latin).dir, d = dir === 'rtl' ? ' dir="rtl"' : '', l = lang && lang !== 'latin' && lang !== 'en' ? ' lang="' + lang + '"' : '';
+    if (fmt === 'html') return paras.map(function (p) { return '<p' + d + l + '>' + esc(p) + '</p>'; }).join('\n');
+    if (fmt === 'list') return '<ul' + d + l + '>\n' + paras.join(' ').split(/(?<=[.])\s+/).map(function (s) { return '  <li>' + esc(s.replace(/[.]$/, '')) + '</li>'; }).join('\n') + '\n</ul>';
+    if (fmt === 'markdown') return paras.map(function (p, i) { return (i === 0 ? '## ' + p.split(' ').slice(0, 4).join(' ').replace(/[,،.]$/, '') + '\n\n' : '') + p; }).join('\n\n');
+    if (fmt === 'json') return JSON.stringify(paras, null, 2);
+    return paras.join('\n\n');
+  }
+  return { POOLS: POOLS, META: META, rng: rng, words: words, sentence: sentence, generate: generate, format: format, esc: esc };
+});
