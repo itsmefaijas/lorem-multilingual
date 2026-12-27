@@ -95,3 +95,10 @@ footer a{color:var(--blue);font-weight:600}
 @media print{.top{position:static;background:#fff;color:#000;border:0}.top button,form,.actions,footer{display:none}.card{border:0;box-shadow:none}body{background:#fff;color:#000}.total{color:#000;background:none}}
 #preview{line-height:1.8;font-size:1.05rem;font-family:system-ui,"Noto Sans","Noto Naskh Arabic","Noto Sans Malayalam",sans-serif}
 textarea#code{width:100%;min-height:10rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+
+/* v3 features */
+#preview{margin-inline:auto;transition:max-width .2s}#preview article h1{font-size:1.6em}#preview article h2{font-size:1.25em}#preview blockquote{border-inline-start:4px solid var(--blue);margin:1em 0;padding-inline-start:1em;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}@media(max-width:640px){.pair{grid-template-columns:1fr}}
+.chk{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.tablewrap{overflow-x:auto;margin:.6rem 0}#dTable{font-size:.85rem}#dTable th,#dTable td{white-space:nowrap;padding:.3rem .6rem}
+#dCode{min-height:8rem;font-family:ui-monospace,monospace;font-size:.85rem}

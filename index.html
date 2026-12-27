@@ -19,14 +19,23 @@
   <div class="row">
     <label class="field">Language<select id="lang"></select></label>
     <label class="field">How much<input id="count" type="number" min="1" max="500" value="3"></label>
-    <label class="field">Of<select id="unit"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select></label>
-    <label class="field">Output<select id="fmt"><option value="text">Plain text</option><option value="html">HTML paragraphs</option><option value="list">HTML list</option><option value="markdown">Markdown</option><option value="json">JSON array</option></select></label>
+    <label class="field">Of<select id="unit"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option><option value="chars">Exact characters</option><option value="headlines">Headlines</option></select></label>
+    <label class="field">Output<select id="fmt"><option value="text">Plain text</option><option value="html">HTML paragraphs</option><option value="list">HTML list</option><option value="markdown">Markdown</option><option value="json">JSON array</option><option value="article">Full article (HTML)</option></select></label>
     <label class="field"><span><input id="classic" type="checkbox" checked> Start with "Lorem ipsum dolor sit amet"</span></label>
   </div>
-  <div class="row"><button class="primary" id="gen" type="button">New text</button><button id="copy" type="button">Copy</button><span class="note" id="info"></span></div>
+  <div class="row"><button class="primary" id="gen" type="button">New text</button><button id="copy" type="button">Copy</button><button id="dl" type="button">Download</button><button id="both" type="button">Bilingual pair</button><span class="note" id="info"></span></div>
 </section>
-<section class="card"><h2>Preview</h2><div id="preview"></div></section>
+<section class="card"><h2>Preview</h2>
+  <div class="row"><label class="field">Text size<input id="fs" type="range" min="12" max="40" value="18"></label><label class="field">Line height<input id="lh" type="range" min="10" max="24" value="16"></label><label class="field">Width<select id="pw"><option value="100%">Full</option><option value="320px">Phone 320px</option><option value="480px">Narrow 480px</option><option value="720px">Column 720px</option></select></label><label class="field">Font<select id="ff"><option value="">This site's font</option><option value="serif">Serif</option><option value="system-ui">System</option><option value="monospace">Monospace</option></select></label></div>
+  <div id="preview"></div><div id="pair" class="pair" hidden></div></section>
 <section class="card"><h2>Code</h2><textarea id="code" readonly spellcheck="false"></textarea></section>
+<section class="card"><h2>Made-up data for forms and tables</h2>
+  <p class="note">Names, emails at example.com, Oman-style phone numbers, cities, companies, amounts and dates. None of it belongs to a real person.</p>
+  <div class="row" id="fields"></div>
+  <div class="row"><label class="field">Rows<input id="rows" type="number" min="1" max="500" value="10"></label><label class="field">As<select id="dfmt"><option value="csv">CSV</option><option value="json">JSON</option><option value="sql">SQL inserts</option></select></label><button id="dNew" type="button">New data</button><button id="dCopy" type="button">Copy</button><button id="dDl" type="button">Download</button></div>
+  <div class="tablewrap"><table id="dTable"></table></div>
+  <textarea id="dCode" readonly spellcheck="false"></textarea>
+</section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/lorem-multilingual">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="lorem.js"></script><script src="app.js"></script>
